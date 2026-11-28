@@ -179,6 +179,7 @@
 </footer>
 <script>
 const CONTACT_LINK='https://wa.me/5561995792667';
+const LEADS_ENDPOINT='https://script.google.com/macros/s/AKfycbyLGS9GmZ9Jyce-WHWng4ihNdm_hphdvaXAs8-ci0aI9S6aGWZGBChd7eYywmNEAUwUHQ/exec';
 const form=document.querySelector('#signup-form');
 const whatsapp=document.querySelector('#whatsapp');
 const status=document.querySelector('#form-status');
@@ -190,11 +191,15 @@ form.addEventListener('submit',function(event){
 event.preventDefault();validateWhatsapp();
 if(!form.reportValidity())return;
 var data=Object.fromEntries(new FormData(form).entries());
+try{
+var body=new URLSearchParams({nome:data.nome,email:data.email,whatsapp:data.whatsapp,formacao:data.formacao,consentimento:data.consentimento||'',origem:'site-rookie'});
+fetch(LEADS_ENDPOINT,{method:'POST',mode:'no-cors',body:body,keepalive:true}).catch(function(){});
+}catch(e){}
 var intent=data.formacao==='expert'?'Quero saber mais sobre a Formação Revit Expert':'Quero me inscrever na Formação Revit Rookie OPEN';
 var message=[intent,'Nome: '+data.nome,'E-mail: '+data.email,'WhatsApp: '+data.whatsapp].join('\n');
 window.open(CONTACT_LINK+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
 status.hidden=false;status.className='form-status success';
-status.textContent='Seus dados foram validados. Continue no WhatsApp para enviar sua mensagem e concluir o contato.';
+status.textContent='Seus dados foram registrados. Continue no WhatsApp para enviar sua mensagem e concluir o contato.';
 });
 </script>
 </body>
